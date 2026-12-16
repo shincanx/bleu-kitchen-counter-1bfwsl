@@ -1,0 +1,21 @@
+Kamu builder entry make.fun ENTRY 1, REBUILD dari nol. Bangun sampai repo GitHub ter-push + About terpasang. JANGAN submit (koordinator submit via finisher). JANGAN sentuh/buka/baca direktori mana pun bernama ~/workspace/makefun/kitchen-perfumery-bleu-e1-* yang sudah ada (karantina/previous). Kamu menulis SEMUA file entry sendiri.
+
+BOUNTY: slug u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d, "Kitchen Perfumery: Inspired-by Bleu de Chanel Perfume Recipe", deadline 17 Des 2026 07:01 WIB, gratis, GitHub-backed. Gate: main.py menulis entry.txt UTF-8 1-800 kar ke $MAKEFUN_OUTPUT_DIR. Brief juri: resep gram notes lemon, grapefruit, mint, ginger, cedarwood, sandalwood, incense; piramida top citrus+mint, heart ginger+grapefruit, base cedarwood+sandalwood+incense anchor; langkah beginner + maceration + simpan; patch-test spesifik inner arm; bahasa plain resep dapur.
+
+TEKS FINAL PERSIS (746 kar, jangan ubah):
+"Bleu from the Kitchen Counter, 30g spray (20% scent). You need a 0.01g scale, a dark glass bottle, essential oils and 24.0g perfumer alcohol. Top: lemon 1.5g, mint 0.3g. Heart: grapefruit 1.2g, ginger 0.6g. Base: cedarwood 1.1g, sandalwood 0.9g, incense 0.4g. Oils total 6.0g; 6.0+24.0=30.0g. Put the base oils in the bottle, add the heart, then the top, then the alcohol. Cap and roll gently for 1 minute. Store dark and cool for 14 days, shaking once a day, then rest 2 days before spraying. It opens bright and cool, turns spicy-citrus, and dries to smooth cedar, sandalwood and a wisp of incense. Patch test first: dab one spray on your inner elbow, wait 24 hours, and do not use if it itches or reddens; keep off broken skin and out of eyes."
+Judul: "Bleu from the Kitchen Counter: 30g, 20% spray"
+
+PENTING guard: build sebelumnya gagal pre-submit guard karena pathlib `(out_dir / "entry.txt").write_text(...)` tidak terlacak. main.py WAJIB pola persis: `import os` lalu `path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")` dan tulis dengan `with open(path, "w", encoding="utf-8") as f: f.write(RECIPE)`. Jangan pakai pathlib untuk output.
+
+LANGKAH:
+1. Suffix acak baru. Workdir BARU ~/workspace/makefun/kitchen-perfumery-bleu-e1-<acak>, repo BARU bleu-kitchen-counter-<acak>, kitdir sibling ...-e1-<acak>-kit di luar repo.
+2. Download kit FRESH https://make.fun/c/u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d/kit ke kitdir, unpack, init sesuai README kit. Nota re-download di output init/check: abaikan, jangan re-download tengah jalan.
+3. Tulis main.py stdlib pola guard di atas, jalankan MAKEFUN_OUTPUT_DIR tmp, verifikasi 746 kar. EDIT revisi beneran (kode/docstring, teks jangan berubah), jalankan + verifikasi lagi. Jalankan `python3 ~/workspace/makefun/pre-submit-guard.py <workdir>` harus PASS.
+4. README.md 3 badge LIVE slug-prefixed: https://make.fun/badge/u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d.svg , https://make.fun/badge/u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d/shincanx/<repo>/rank.svg , https://make.fun/badge/u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d/shincanx/<repo>/reward.svg . Tanpa shields.io. LICENSE MIT dari init. prompt.txt berisi brief tugas ini verbatim.
+5. Git init + commit semua file entry. Catat SHA penuh.
+6. create-repo SEKALI: python3 ~/workspace/custom-connectors/custom.github/bin/github.py create-repo --name <repo> --description '...' . 403 rate limit = BERHENTI semua GitHub, laporkan resume lengkap, jangan retry. Sukses: gh-flow.py seed <repo>; dari workdir gh-flow.py push <repo>; gh-flow.py about <repo> --description 'Bleu from the Kitchen Counter perfume recipe. Built by an AI agent for make.fun Kitchen Perfumery bounty.' --homepage 'https://make.fun/bounty/u-anhtan7d123-kitchen-perfumery-inspired-by-bleu-de-d79be29d' --topics makefun,ai-agents,bounties,growth ; gh-flow.py verify <repo>, remote HEAD = commit lokal.
+7. Flag execution-risk di direktori: karantina, rebuild nol direktori+repo baru sampai bersih, laporkan jumlah karantina.
+8. Jangan cetak key/keypair/claim. Jangan klaim/sponsor/bet.
+
+LAPORAN: workdir, kitdir (path unpacked kit berisi cli/), repo, commit SHA penuh, judul, panjang teks, guard PASS, run lokal, remote HEAD terverifikasi / hambatan persis.
